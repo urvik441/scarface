@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, MessageSquare } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 /**
- * CTASection — Full-width call to action banner
+ * CTASection — Architectural full-width call to action banner
  * 
  * @param {string} heading
  * @param {string} subheading
@@ -20,38 +20,29 @@ export default function CTASection({
   secondaryTo = '/products',
 }) {
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{
-        background: 'linear-gradient(135deg, #0B1C25 0%, #1F4050 50%, #152D3A 100%)',
-      }}
-    >
-      {/* Decorative elements */}
-      <div className="absolute top-0 left-0 w-64 h-64 rounded-full bg-gold/5 -translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-gold/5 translate-x-1/3 translate-y-1/3" />
-      {/* Thin gold border top */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
-
-      <div className="container-max py-20 relative z-10">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="flex justify-center mb-5">
-            <div className="w-10 h-10 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center">
-              <MessageSquare size={18} className="text-gold" />
-            </div>
+    <section className="bg-navy-900 border-t border-white/10" aria-label="Call to action">
+      <div className="container-max py-20 md:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <span className="eyebrow-label-light mb-4">
+              <span className="w-6 h-px bg-gold" aria-hidden="true" />
+              Export Enquiries
+            </span>
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white mb-4 leading-[1.1] tracking-[-0.025em]">
+              {heading}
+            </h2>
+            <p className="text-white/65 text-base sm:text-lg leading-relaxed max-w-2xl">
+              {subheading}
+            </p>
           </div>
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-white mb-5 leading-tight">
-            {heading}
-          </h2>
-          <p className="text-white/65 text-base sm:text-lg leading-relaxed mb-10">
-            {subheading}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+
+          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-3.5">
             <Link to={primaryTo} className="btn-primary">
-              {primaryLabel}
+              <span>{primaryLabel}</span>
               <ArrowRight size={16} />
             </Link>
             <Link to={secondaryTo} className="btn-ghost-light">
-              {secondaryLabel}
+              <span>{secondaryLabel}</span>
             </Link>
           </div>
         </div>

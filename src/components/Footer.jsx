@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
-import { MapPin, Mail, Phone, Linkedin, Twitter, Instagram, ArrowRight, FileDown } from 'lucide-react'
-import { categories } from '../data/products'
+import { MapPin, Mail, Phone, Linkedin, Twitter, Instagram, ArrowUpRight, FileDown } from 'lucide-react'
 import { companyDetails } from '../data/company'
 
 const footerNav = [
@@ -22,36 +21,36 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-[#F7F8FA] text-charcoal border-t border-navy/10" aria-label="Site footer">
-      {/* Main footer section (Light background for crisp logo visibility) */}
-      <div className="container-max py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link to="/" className="inline-flex mb-5 group" aria-label="SCARFACE Home">
+    <footer className="bg-white text-charcoal border-t border-navy/10" aria-label="Site footer">
+      <div className="container-max py-16 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 lg:pr-8">
+            <Link to="/" className="inline-flex mb-5" aria-label="SCARFACE Home">
               <img
                 src="/SCARFACE_TM.png"
                 alt="SCARFACE — The Face of Global Trade"
-                className="h-16 sm:h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-14 w-auto object-contain"
               />
             </Link>
-            <p className="text-charcoal/70 text-sm leading-relaxed mb-4">
-              Connecting quality Indian products with international markets through trust, reliability, and professional global trade.
+            <p className="text-charcoal/70 text-sm leading-relaxed mb-6 max-w-sm">
+              Connecting quality Indian agricultural commodities with international buyers through dependable sourcing, sortex-cleaned processing, and professional export logistics.
             </p>
-            <a
-              href="/Scarface-Overseas-Company-Profile.pdf"
-              download="Scarface-Overseas-Company-Profile.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-heading font-semibold text-navy bg-gold/15 hover:bg-gold hover:text-navy px-3.5 py-2 rounded-lg border border-gold/30 transition-all duration-300 mb-6 shadow-sm group"
-              id="footer-download-catalog-brand"
-            >
-              <FileDown size={14} className="text-gold group-hover:text-navy transition-colors" />
-              <span>Download E-Brochure (PDF)</span>
-            </a>
-            {/* Social Icons */}
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <a
+                href="/Scarface-Overseas-Company-Profile.pdf"
+                download="Scarface-Overseas-Company-Profile.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-heading font-semibold text-navy border border-navy/20 hover:border-navy hover:bg-navy hover:text-white px-4 py-2.5 rounded-md transition-colors duration-200"
+                id="footer-download-catalog-brand"
+              >
+                <FileDown size={14} className="text-gold" />
+                <span>Download E-Brochure (PDF)</span>
+              </a>
+            </div>
+
+            <div className="flex items-center gap-2.5">
               {[
                 { Icon: Linkedin, label: 'LinkedIn', href: companyDetails.social?.linkedin || '#' },
                 { Icon: Twitter, label: 'Twitter', href: companyDetails.social?.twitter || '#' },
@@ -63,7 +62,7 @@ export default function Footer() {
                   target={href !== '#' ? '_blank' : undefined}
                   rel={href !== '#' ? 'noopener noreferrer' : undefined}
                   aria-label={`SCARFACE on ${label}`}
-                  className="w-9 h-9 rounded-full border border-navy/20 flex items-center justify-center text-navy/70 hover:border-gold hover:text-gold hover:bg-gold/10 transition-all duration-300"
+                  className="w-9 h-9 rounded-md border border-navy/15 flex items-center justify-center text-navy/65 hover:border-navy hover:text-navy transition-colors duration-200"
                 >
                   <Icon size={15} />
                 </a>
@@ -72,17 +71,18 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="font-heading font-bold text-navy mb-5 text-sm tracking-widest uppercase">Quick Links</h3>
+          <div className="lg:col-span-2">
+            <h3 className="font-heading font-semibold text-navy mb-5 text-[11px] tracking-[0.2em] uppercase">
+              Company
+            </h3>
             <ul className="space-y-3">
               {footerNav.map(link => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-charcoal/70 hover:text-gold text-sm transition-colors duration-200 flex items-center gap-2 group font-medium"
+                    className="text-charcoal/70 hover:text-navy text-sm transition-colors duration-200 inline-flex items-center gap-1 group"
                   >
-                    <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -ml-2 group-hover:ml-0 transition-all duration-200 text-gold" />
-                    {link.label}
+                    <span className="link-underline">{link.label}</span>
                   </Link>
                 </li>
               ))}
@@ -92,28 +92,29 @@ export default function Footer() {
                   download="Scarface-Overseas-Company-Profile.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gold hover:text-navy text-sm transition-colors duration-200 flex items-center gap-2 group font-semibold pt-1"
+                  className="text-gold-dark hover:text-navy text-sm transition-colors duration-200 inline-flex items-center gap-1.5 font-medium"
                   id="footer-download-catalog-quicklink"
                 >
-                  <FileDown size={14} className="text-gold" />
-                  Company Profile (PDF)
+                  <FileDown size={13} />
+                  <span>Company Profile</span>
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Our Categories */}
-          <div>
-            <h3 className="font-heading font-bold text-navy mb-5 text-sm tracking-widest uppercase">Our Categories</h3>
+          {/* Categories */}
+          <div className="lg:col-span-2">
+            <h3 className="font-heading font-semibold text-navy mb-5 text-[11px] tracking-[0.2em] uppercase">
+              Commodities
+            </h3>
             <ul className="space-y-3">
               {categoryLinks.map(link => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-charcoal/70 hover:text-gold text-sm transition-colors duration-200 flex items-center gap-2 group font-medium"
+                    className="text-charcoal/70 hover:text-navy text-sm transition-colors duration-200 inline-flex items-center gap-1"
                   >
-                    <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -ml-2 group-hover:ml-0 transition-all duration-200 text-gold" />
-                    {link.label}
+                    <span className="link-underline">{link.label}</span>
                   </Link>
                 </li>
               ))}
@@ -121,51 +122,55 @@ export default function Footer() {
           </div>
 
           {/* Contact Details */}
-          <div>
-            <h3 className="font-heading font-bold text-navy mb-5 text-sm tracking-widest uppercase">Contact Us</h3>
+          <div className="lg:col-span-4">
+            <h3 className="font-heading font-semibold text-navy mb-5 text-[11px] tracking-[0.2em] uppercase">
+              Headquarters
+            </h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-charcoal/75 text-sm">
-                <MapPin size={16} className="text-gold mt-0.5 flex-shrink-0" />
-                <span>
-                  <strong className="text-navy">{companyDetails.location}</strong><br />
-                  <span className="text-charcoal/60 text-xs leading-snug block mt-0.5">{companyDetails.fullAddress}</span>
-                </span>
+                <MapPin size={16} className="text-gold-dark mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="font-semibold text-navy">{companyDetails.location}</p>
+                  <p className="text-charcoal/65 text-xs leading-relaxed mt-0.5">{companyDetails.fullAddress}</p>
+                </div>
               </li>
               <li className="flex items-center gap-3 text-charcoal/75 text-sm">
-                <Mail size={16} className="text-gold flex-shrink-0" />
-                <a href={`mailto:${companyDetails.email}`} className="hover:text-gold font-medium transition-colors">
+                <Mail size={16} className="text-gold-dark flex-shrink-0" />
+                <a href={`mailto:${companyDetails.email}`} className="hover:text-navy font-medium transition-colors">
                   {companyDetails.email}
                 </a>
               </li>
               <li className="flex items-start gap-3 text-charcoal/75 text-sm">
-                <Phone size={16} className="text-gold mt-0.5 flex-shrink-0" />
-                <div className="space-y-0.5">
-                  <a href={`tel:${companyDetails.phone.replace(/\s+/g, '')}`} className="hover:text-gold font-medium transition-colors block">
+                <Phone size={16} className="text-gold-dark mt-0.5 flex-shrink-0" />
+                <div className="space-y-1">
+                  <a href={`tel:${companyDetails.phone.replace(/\s+/g, '')}`} className="hover:text-navy font-medium transition-colors block tabular-nums">
                     {companyDetails.phone}
                   </a>
-                  <a href={`tel:${companyDetails.phoneSecondary.replace(/\s+/g, '')}`} className="hover:text-gold font-medium transition-colors block">
+                  <a href={`tel:${companyDetails.phoneSecondary.replace(/\s+/g, '')}`} className="hover:text-navy font-medium transition-colors block tabular-nums">
                     {companyDetails.phoneSecondary}
                   </a>
                 </div>
               </li>
             </ul>
           </div>
-
         </div>
       </div>
 
-      {/* Gold Accent Divider */}
-      <div className="h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
-
-      {/* Bottom Bar (Navy Dark Footer Anchor) */}
-      <div className="bg-navy-dark text-white/70 py-5">
-        <div className="container-max flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-white/60 text-sm">
-            © {currentYear} <span className="text-gold font-semibold">SCARFACE</span>. All Rights Reserved.
+      {/* Bottom Legal Bar */}
+      <div className="bg-navy-900 text-white/65 py-5 border-t border-white/10">
+        <div className="container-max flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+          <p>
+            © {currentYear} <span className="text-white font-semibold">SCARFACE</span>. All Rights Reserved.
           </p>
-          <p className="text-white/40 text-xs">
-            Gujarat, India · Import &amp; Export
-          </p>
+          <div className="flex items-center gap-4 text-white/45">
+            <span>{companyDetails.location}</span>
+            <span>·</span>
+            <span>Import &amp; Export</span>
+            <Link to="/contact" className="text-gold hover:text-gold-light inline-flex items-center gap-1 ml-2">
+              <span>Enquire</span>
+              <ArrowUpRight size={12} />
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

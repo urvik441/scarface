@@ -1,5 +1,5 @@
 /**
- * SectionHeading component
+ * SectionHeading component — editorial section header
  * 
  * @param {string} eyebrow - Small text above heading (optional)
  * @param {string} heading - Main heading text
@@ -17,21 +17,21 @@ export default function SectionHeading({
   const alignClass = align === 'center' ? 'text-center items-center' : 'text-left items-start'
   const headingColor = theme === 'light' ? 'text-white' : 'text-navy'
   const subColor = theme === 'light' ? 'text-white/65' : 'text-charcoal/65'
-  const eyebrowColor = 'text-gold'
+  const eyebrowClass = theme === 'light' ? 'eyebrow-label-light' : 'eyebrow-label'
 
   return (
-    <div className={`flex flex-col ${alignClass} mb-12`}>
+    <div className={`flex flex-col ${alignClass} mb-12 md:mb-14`}>
       {eyebrow && (
-        <span className={`text-xs font-semibold tracking-[0.22em] uppercase ${eyebrowColor} mb-3 font-heading`}>
+        <span className={`${eyebrowClass} mb-3`}>
+          {align === 'left' && <span className="w-6 h-px bg-gold" aria-hidden="true" />}
           {eyebrow}
         </span>
       )}
-      <h2 className={`font-heading font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight ${headingColor}`}>
+      <h2 className={`font-heading font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] tracking-[-0.025em] ${headingColor}`}>
         {heading}
       </h2>
-      <span className={`block w-14 h-0.5 bg-gold mt-4 ${align === 'center' ? 'mx-auto' : ''}`} />
       {subheading && (
-        <p className={`mt-5 text-base sm:text-lg max-w-2xl leading-relaxed ${subColor}`}>
+        <p className={`mt-4 text-base sm:text-[17px] max-w-2xl leading-relaxed ${subColor}`}>
           {subheading}
         </p>
       )}

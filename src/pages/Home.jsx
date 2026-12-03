@@ -1,66 +1,49 @@
-import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight, ChevronDown, Globe, ShieldCheck,
-  Truck, Package, MessageCircle, Handshake, Award, Clock,
-  BadgePercent, FileDown
+  ArrowRight, ArrowUpRight, Globe, Truck, MessageCircle,
+  Handshake, Award, BadgePercent, FileDown
 } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import ProductCard from '../components/ProductCard'
 import StatCounter from '../components/StatCounter'
 import CTASection from '../components/CTASection'
-import { products } from '../data/products'
-
-/* ─── Fade-in hook ───────────────────────────────────────────────────── */
-function useFadeIn(threshold = 0.15) {
-  const ref = useRef(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add('opacity-100', 'translate-y-0')
-          el.classList.remove('opacity-0', 'translate-y-8')
-          observer.unobserve(el)
-        }
-      },
-      { threshold }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-  return ref
-}
+import { products, categories } from '../data/products'
+import { useFadeIn } from '../hooks/useFadeIn'
 
 /* ─── WHY CHOOSE DATA ────────────────────────────────────────────────── */
 const whyData = [
   {
+    num: '01',
     Icon: Award,
     title: 'Quality First',
     desc: 'We focus on consistent quality sourcing through established supplier networks and quality checks.',
   },
   {
+    num: '02',
     Icon: Globe,
     title: 'Global Standards',
     desc: 'Products and processes aligned with international food safety and trade documentation requirements.',
   },
   {
+    num: '03',
     Icon: BadgePercent,
     title: 'Competitive Pricing',
-    desc: 'We offer competitive pricing backed by reliable sourcing and efficient supply-chain management. Our flexible pricing ensures excellent value while maintaining consistent product quality and export standards.',
+    desc: 'We offer competitive pricing backed by reliable sourcing and efficient supply-chain management, ensuring strong value while maintaining export standards.',
   },
   {
+    num: '04',
     Icon: Truck,
     title: 'Efficient Logistics',
-    desc: 'Coordinated shipping and documentation support for smoother international trade and delivery. We work toward dependable sourcing continuity so buyers receive consistent quantities on schedule.',
+    desc: 'Coordinated shipping and documentation support for smoother international trade and dependable sourcing continuity on schedule.',
   },
   {
+    num: '05',
     Icon: MessageCircle,
     title: 'Transparent Communication',
     desc: 'Clear communication at every stage — from inquiry and sampling to shipment and payment.',
   },
   {
+    num: '06',
     Icon: Handshake,
     title: 'Long-Term Partnerships',
     desc: 'We aim to build lasting buyer-supplier relationships built on mutual trust and reliability.',
@@ -72,22 +55,22 @@ const stepsData = [
   {
     num: '01',
     title: 'Source',
-    desc: 'Identify reliable suppliers, evaluate quality, and establish dependable sourcing channels across India. We also source the best-quality raw materials directly from farmers and inspect all materials carefully to ensure quality and consistency.',
+    desc: 'Identify reliable suppliers, evaluate quality, and source raw materials directly from trusted agricultural belts across India.',
   },
   {
     num: '02',
     title: 'Quality Verification',
-    desc: 'Ensure quality through detailed inspections, specifications review, and advanced Sortex machine cleaning. Our modern cleaning process reduces manual handling and helps deliver clean, consistent, and export-ready materials.',
+    desc: 'Detailed inspections, specifications review, and advanced Sortex machine cleaning to deliver clean, export-ready commodities.',
   },
   {
     num: '03',
     title: 'Packaging',
-    desc: 'Packaging and fumigation processes are handled in a hygienic and contamination-free environment to preserve freshness, aroma, and quality. We utilise food-grade materials and follow industry best practices to ensure products remain safe, clean, and suitable for international shipping.',
+    desc: 'Hygienic, contamination-free packaging and fumigation using food-grade materials to preserve freshness and aroma.',
   },
   {
     num: '04',
     title: 'Delivery',
-    desc: 'Coordinate logistics, customs clearance, freight arrangements, and international shipping documentation to ensure a smooth and efficient export process from India.',
+    desc: 'Coordinated logistics, customs clearance, freight arrangements, and international shipping documentation from India.',
   },
 ]
 
@@ -99,96 +82,130 @@ const statsData = [
   { value: '24/7', suffix: '', label: 'Global Communication' },
 ]
 
-/* ════════════════════════════════════════════════════════════════════════
-   HOME PAGE
-═══════════════════════════════════════════════════════════════════════ */
+/* ─── GLOBAL REGIONS ─────────────────────────────────────────────────── */
+const exportRegions = [
+  { name: 'Asia', focus: 'Pulses, Spices, Oil Seeds & Feed Meals' },
+  { name: 'Europe', focus: 'Sortex-Cleaned Seeds, Spices & Hulled Sesame' },
+  { name: 'Africa', focus: 'Pulses, Chickpeas & Agricultural Commodities' },
+  { name: 'North America', focus: 'Spices, Psyllium Husk & Specialty Pulses' },
+  { name: 'South America', focus: 'Oil Seeds, Spices & Feed Ingredients' },
+  { name: 'Central America', focus: 'Pulses, Cumin, Fennel & Sesame Seeds' },
+]
+
 export default function Home() {
   const introRef = useFadeIn()
+  const productsRef = useFadeIn()
   const whyRef = useFadeIn()
   const stepsRef = useFadeIn()
 
-  const featuredProducts = products.slice(0, 6)
+  const spotlightProducts = products.slice(0, 2)
+  const secondaryProducts = products.slice(2, 6)
+  const productCategories = categories.filter(c => c.id !== 'all')
 
   return (
     <>
       {/* ─── HERO ─────────────────────────────────────────────────── */}
       <section
         id="hero"
-        className="relative min-h-screen flex items-center justify-center overflow-hidden"
+        className="relative bg-navy-900 pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden"
         aria-label="Hero section"
       >
-        {/* Background image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1920&q=85')`,
-          }}
-          aria-hidden="true"
-        />
-        {/* Overlay */}
-        <div className="absolute inset-0 hero-overlay" aria-hidden="true" />
+        <div className="container-max relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* Left Editorial Column */}
+            <div className="lg:col-span-7">
+              <div className="eyebrow-label-light mb-6">
+                <span className="w-8 h-px bg-gold" aria-hidden="true" />
+                <span>Gujarat, India · International Commodities</span>
+              </div>
 
-        {/* Content */}
-        <div className="container-max relative z-10 pt-24 pb-16 text-center">
-          <div className="max-w-4xl mx-auto">
-            {/* Eyebrow */}
-            <div className="flex items-center justify-center gap-3 mb-6">
-              <span className="h-px w-10 bg-gold/60" />
-              <span className="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-heading">
-                Gujarat, India · Global Trade
-              </span>
-              <span className="h-px w-10 bg-gold/60" />
-            </div>
+              <h1 className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[64px] text-white leading-[1.04] tracking-[-0.03em] mb-6">
+                Connecting Gujarat to{' '}
+                <span className="text-gold">Global Markets.</span>
+              </h1>
 
-            {/* Headline */}
-            <h1 className="font-heading font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight">
-              Connecting{' '}
-              <span className="gold-shimmer">Gujarat</span>
-              <br />
-              to the World.
-            </h1>
+              <p className="text-white/70 text-base sm:text-lg leading-relaxed max-w-xl mb-9">
+                SCARFACE is an India-based import and export house supplying sortex-cleaned pulses, aromatic spices, oil seeds, and feed meals to international buyers across six global regions.
+              </p>
 
-            {/* Subtext */}
-            <p className="text-white/75 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
-              SCARFACE is an India-based import and export company connecting quality products with trusted international buyers across South America, Europe, Africa, Asia, North America, and Central America.
-            </p>
+              {/* CTAs */}
+              <div className="flex flex-wrap items-center gap-4 mb-8">
+                <Link to="/products" id="hero-cta-products" className="btn-primary px-7 py-4">
+                  <span>Explore Our Products</span>
+                  <ArrowRight size={16} />
+                </Link>
+                <Link to="/contact" id="hero-cta-contact" className="btn-ghost-light px-7 py-4">
+                  <span>Contact Us</span>
+                </Link>
+              </div>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/products" id="hero-cta-products" className="btn-primary text-base px-8 py-4">
-                Explore Our Products
-                <ArrowRight size={18} />
-              </Link>
-              <Link to="/contact" id="hero-cta-contact" className="btn-ghost-light text-base px-8 py-4">
-                Contact Us
-              </Link>
-            </div>
-
-            {/* Quick Catalog Download Badge */}
-            <div className="mt-5 flex items-center justify-center">
               <a
                 href="/Scarface-Overseas-Company-Profile.pdf"
                 download="Scarface-Overseas-Company-Profile.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-heading font-semibold text-gold/90 hover:text-white bg-white/5 hover:bg-white/10 px-4 py-2 rounded-full border border-gold/30 hover:border-gold/60 transition-all duration-300 backdrop-blur-sm shadow-sm"
+                className="inline-flex items-center gap-2 text-xs font-heading font-semibold uppercase tracking-[0.14em] text-white/60 hover:text-gold transition-colors duration-200"
                 id="hero-download-catalog"
               >
-                <FileDown size={15} className="text-gold" />
-                <span>Download Company Profile (PDF)</span>
+                <FileDown size={14} className="text-gold" />
+                <span className="link-underline">Download Company Profile (PDF)</span>
               </a>
             </div>
 
-            {/* Scroll indicator */}
-            <div className="flex flex-col items-center mt-16 gap-2 text-white/40">
-              <span className="text-xs tracking-widest uppercase font-heading">Scroll to explore</span>
-              <ChevronDown size={16} className="animate-bounce" />
+            {/* Right Framed Photography */}
+            <div className="lg:col-span-5">
+              <div className="relative rounded-lg overflow-hidden border border-white/15 bg-navy-dark">
+                <img
+                  src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1200&q=85"
+                  alt="International maritime container shipping and global commodity trade"
+                  className="w-full aspect-[4/3] lg:aspect-[4/4.5] object-cover"
+                  fetchPriority="high"
+                />
+                <div className="p-5 bg-navy-dark/95 border-t border-white/10 flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-[10px] font-heading uppercase tracking-[0.2em] text-gold mb-1">
+                      Export Hub
+                    </p>
+                    <p className="text-white font-heading font-semibold text-sm">
+                      Junagadh, Gujarat — India
+                    </p>
+                  </div>
+                  <span className="text-xs font-heading text-white/55 tabular-nums">
+                    19 Export Lines
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Architectural Spec Strip */}
+          <div className="mt-14 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+            <div>
+              <span className="block text-[10px] font-heading uppercase tracking-[0.2em] text-white/45 mb-1">
+                Core Portfolio
+              </span>
+              <span className="text-white/90 font-medium">
+                Pulses · Spices · Oil Seeds · Feed Meals
+              </span>
+            </div>
+            <div>
+              <span className="block text-[10px] font-heading uppercase tracking-[0.2em] text-white/45 mb-1">
+                Quality Standard
+              </span>
+              <span className="text-white/90 font-medium">
+                Machine &amp; Sortex Cleaned · Export Grade
+              </span>
+            </div>
+            <div>
+              <span className="block text-[10px] font-heading uppercase tracking-[0.2em] text-white/45 mb-1">
+                Trade Corridors
+              </span>
+              <span className="text-white/90 font-medium">
+                Asia · Europe · Africa · Americas
+              </span>
             </div>
           </div>
         </div>
-
-        {/* Bottom gold gradient */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-offwhite to-transparent" aria-hidden="true" />
       </section>
 
       {/* ─── BRAND INTRO ─────────────────────────────────────────── */}
@@ -196,60 +213,61 @@ export default function Home() {
         <div className="container-max">
           <div
             ref={introRef}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center opacity-0 translate-y-8 transition-all duration-700"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center opacity-0 translate-y-6 transition-all duration-700"
           >
-            {/* Left — Image */}
-            <div className="relative">
-              <div className="relative overflow-hidden rounded-2xl shadow-navy">
+            {/* Left Image */}
+            <div className="lg:col-span-6">
+              <div className="rounded-lg overflow-hidden border border-navy/10 bg-white">
                 <img
-                  src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=800&q=80"
+                  src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=1000&q=80"
                   alt="International trade and logistics operations"
-                  className="w-full h-[420px] object-cover"
+                  className="w-full aspect-[4/3] object-cover"
                   loading="lazy"
                 />
-                {/* Origin badge */}
-                <div className="absolute bottom-5 left-5 bg-navy/90 backdrop-blur-sm border border-gold/30 rounded-xl px-5 py-3">
-                  <span className="text-gold text-[10px] tracking-widest uppercase font-semibold block">Origin</span>
-                  <span className="text-white font-heading font-bold text-lg">Gujarat, India</span>
+                <div className="px-6 py-4 bg-white border-t border-navy/10 flex items-center justify-between">
+                  <span className="text-xs font-heading font-semibold uppercase tracking-[0.16em] text-navy">
+                    Origin: Gujarat, India
+                  </span>
+                  <span className="text-xs text-charcoal/55">
+                    Direct Farmer &amp; Mill Sourcing
+                  </span>
                 </div>
               </div>
-              {/* Decorative gold border frame */}
-              <div className="absolute -bottom-3 -right-3 w-full h-full border-2 border-gold/25 rounded-2xl -z-10" />
             </div>
 
-            {/* Right — Content */}
-            <div>
-              <span className="text-gold text-xs font-semibold tracking-[0.22em] uppercase font-heading block mb-3">
+            {/* Right Content */}
+            <div className="lg:col-span-6">
+              <span className="eyebrow-label mb-3">
+                <span className="w-6 h-px bg-gold" aria-hidden="true" />
                 Who We Are
               </span>
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-navy leading-tight mb-2">
-                From Gujarat to
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-navy leading-[1.12] tracking-[-0.025em] mb-5">
+                From Gujarat to Global Markets
               </h2>
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-navy leading-tight mb-5">
-                <span className="gold-shimmer">Global Markets</span>
-              </h2>
-              <div className="w-14 h-0.5 bg-gold mb-6" />
-              <p className="text-charcoal/70 text-base leading-relaxed mb-5">
+              <p className="text-charcoal/75 text-base leading-relaxed mb-8">
                 SCARFACE connects manufacturers, suppliers, buyers, and international markets through reliable import-export operations — with Gujarat as our home and the world as our market.
               </p>
-              <ul className="space-y-3 mb-8">
+
+              {/* Hairline Capability List */}
+              <div className="divide-y divide-navy/10 border-y border-navy/10 mb-8">
                 {[
-                  'Quality sourcing from established suppliers',
-                  'International food safety and trade standards',
-                  'Professional export documentation',
-                  'Long-term buyer-supplier partnerships',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-charcoal/75 text-sm">
-                    <span className="w-5 h-5 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+                  'Quality sourcing from established supplier networks',
+                  'International food safety and trade documentation standards',
+                  'Sortex machine cleaning & hygienic export packaging',
+                  'Long-term buyer-supplier partnerships built on trust',
+                ].map((item, idx) => (
+                  <div key={item} className="py-3.5 flex items-baseline gap-4">
+                    <span className="text-xs font-heading font-semibold text-gold-dark tabular-nums">
+                      0{idx + 1}
                     </span>
-                    {item}
-                  </li>
+                    <span className="text-sm text-charcoal/80 font-medium">{item}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
+
               <div className="flex flex-wrap items-center gap-4">
                 <Link to="/about" className="btn-primary">
-                  About SCARFACE
+                  <span>About SCARFACE</span>
                   <ArrowRight size={16} />
                 </Link>
                 <a
@@ -261,7 +279,7 @@ export default function Home() {
                   id="home-download-catalog"
                 >
                   <FileDown size={16} />
-                  Download Catalog (PDF)
+                  <span>Download Catalog (PDF)</span>
                 </a>
               </div>
             </div>
@@ -270,73 +288,182 @@ export default function Home() {
       </section>
 
       {/* ─── FEATURED PRODUCTS ────────────────────────────────────── */}
-      <section id="products-home" className="section-pad bg-white" aria-label="Featured products">
+      <section id="products-home" className="section-pad bg-white border-t border-navy/10" aria-label="Featured products">
         <div className="container-max">
-          <SectionHeading
-            eyebrow="What We Export"
-            heading="Our Products"
-            subheading="From India's finest spices to premium agricultural commodities — we source, verify, and export quality products to international buyers."
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredProducts.map((product, i) => (
-              <div
-                key={product.id}
-                className="opacity-0 translate-y-8 transition-all duration-700"
-                style={{ transitionDelay: `${i * 80}ms` }}
-                ref={(el) => {
-                  if (!el) return
-                  const obs = new IntersectionObserver(
-                    ([entry]) => {
-                      if (entry.isIntersecting) {
-                        el.classList.add('opacity-100', 'translate-y-0')
-                        el.classList.remove('opacity-0', 'translate-y-8')
-                        obs.unobserve(el)
-                      }
-                    },
-                    { threshold: 0.1 }
-                  )
-                  obs.observe(el)
-                }}
-              >
-                <ProductCard product={product} />
-              </div>
-            ))}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <span className="eyebrow-label mb-3">
+                <span className="w-6 h-px bg-gold" aria-hidden="true" />
+                Export Portfolio
+              </span>
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[42px] text-navy leading-[1.12] tracking-[-0.025em]">
+                Our Commodities
+              </h2>
+            </div>
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-2 text-xs font-heading font-semibold uppercase tracking-[0.12em] text-navy hover:text-gold-dark transition-colors"
+            >
+              <span>View All {products.length} Products</span>
+              <ArrowRight size={15} />
+            </Link>
           </div>
-          <div className="text-center mt-12">
+
+          {/* 4-Category Quick Navigation Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 border border-navy/10 rounded-lg overflow-hidden mb-12 divide-y sm:divide-y-0 sm:divide-x divide-navy/10 bg-offwhite">
+            {productCategories.map(cat => {
+              const count = products.filter(p => p.category === cat.id).length
+              return (
+                <Link
+                  key={cat.id}
+                  to={`/products?category=${cat.id}`}
+                  className="p-5 flex items-center justify-between hover:bg-white transition-colors duration-200 group"
+                >
+                  <div>
+                    <p className="font-heading font-bold text-navy text-base group-hover:text-gold-dark transition-colors">
+                      {cat.label}
+                    </p>
+                    <p className="text-xs text-charcoal/55 mt-0.5 tabular-nums">
+                      {count} Commodities
+                    </p>
+                  </div>
+                  <ArrowUpRight size={16} className="text-navy/40 group-hover:text-gold-dark transition-colors" />
+                </Link>
+              )
+            })}
+          </div>
+
+          <div
+            ref={productsRef}
+            className="opacity-0 translate-y-6 transition-all duration-700"
+          >
+            {/* 2 Editorial Spotlight Commodities */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+              {spotlightProducts.map(product => (
+                <article
+                  key={product.id}
+                  className="group bg-offwhite rounded-lg border border-navy/10 overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-navy/30 transition-colors duration-300"
+                >
+                  <Link
+                    to={`/products/${product.slug}`}
+                    className="sm:col-span-5 relative overflow-hidden bg-white"
+                    aria-label={`View ${product.name}`}
+                  >
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-full h-56 sm:h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </Link>
+                  <div className="sm:col-span-7 p-6 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span className="text-[10px] font-heading font-semibold tracking-[0.18em] uppercase text-gold-dark">
+                          {product.categoryLabel}
+                        </span>
+                        <span className="text-[11px] text-charcoal/50 tabular-nums">
+                          {product.origin}
+                        </span>
+                      </div>
+                      <h3 className="font-heading font-bold text-navy text-xl mb-2.5 group-hover:text-gold-dark transition-colors">
+                        <Link to={`/products/${product.slug}`}>{product.name}</Link>
+                      </h3>
+                      <p className="text-charcoal/65 text-sm leading-relaxed mb-4">
+                        {product.shortDescription}
+                      </p>
+                    </div>
+                    <div className="pt-4 border-t border-navy/10 flex items-center justify-between">
+                      <span className="text-xs text-charcoal/55 tabular-nums">
+                        MOQ: {product.moq}
+                      </span>
+                      <Link
+                        to={`/products/${product.slug}`}
+                        className="inline-flex items-center gap-1 text-xs font-heading font-semibold uppercase tracking-[0.1em] text-navy group-hover:text-gold-dark"
+                      >
+                        <span>Details</span>
+                        <ArrowUpRight size={14} />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {/* 4-Column Secondary Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {secondaryProducts.map(product => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-12 pt-8 border-t border-navy/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-sm text-charcoal/65">
+              Looking for full technical specifications, moisture limits, or container capacities?
+            </p>
             <Link to="/products" className="btn-secondary">
-              View All Products
+              <span>Browse Full Catalog</span>
               <ArrowRight size={16} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ─── STATISTICS ──────────────────────────────────────────── */}
+      {/* ─── GLOBAL PRESENCE & METRICS ──────────────────────────── */}
       <section
         id="statistics"
-        className="section-pad relative overflow-hidden"
-        style={{ background: 'linear-gradient(135deg, #1F4050 0%, #0B1C25 100%)' }}
-        aria-label="Company statistics"
+        className="section-pad bg-navy-900 text-white"
+        aria-label="Global presence and company metrics"
       >
-        {/* Background decoration */}
-        <div className="absolute inset-0 opacity-5" aria-hidden="true">
-          <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-gold" />
-          <div className="absolute bottom-0 right-1/4 w-64 h-64 rounded-full bg-gold" />
-        </div>
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
+        <div className="container-max">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Left Column: Narrative + Stats */}
+            <div className="lg:col-span-5">
+              <span className="eyebrow-label-light mb-3">
+                <span className="w-6 h-px bg-gold" aria-hidden="true" />
+                Global Footprint
+              </span>
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white leading-[1.12] tracking-[-0.025em] mb-5">
+                Reliable Trade Across Six Global Regions
+              </h2>
+              <p className="text-white/65 text-base leading-relaxed mb-10">
+                From our base in Junagadh, Gujarat, we coordinate sourcing, inspection, and international freight to serve buyers across Asia, Europe, Africa, and the Americas.
+              </p>
 
-        <div className="container-max relative z-10">
-          <div className="text-center mb-14">
-            <span className="text-gold text-xs font-semibold tracking-[0.22em] uppercase font-heading">By The Numbers</span>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white mt-3">
-              SCARFACE at a Glance
-            </h2>
-            <p className="text-white/50 text-xs mt-2">(Placeholder figures — to be updated)</p>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6">
-            {statsData.map((stat) => (
-              <StatCounter key={stat.label} {...stat} />
-            ))}
+              <div className="grid grid-cols-2 gap-x-8 gap-y-8">
+                {statsData.map((stat) => (
+                  <StatCounter key={stat.label} {...stat} />
+                ))}
+              </div>
+            </div>
+
+            {/* Right Column: 2x3 Hairline Region Matrix */}
+            <div className="lg:col-span-7">
+              <div className="grid grid-cols-1 sm:grid-cols-2 border border-white/15 rounded-lg overflow-hidden divide-y sm:divide-y-0 bg-navy-dark/50">
+                {exportRegions.map((region, idx) => (
+                  <div
+                    key={region.name}
+                    className={`p-6 border-white/10 ${
+                      idx % 2 === 0 ? 'sm:border-r' : ''
+                    } ${idx < 4 ? 'sm:border-b' : ''}`}
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className="font-heading font-bold text-white text-lg">
+                        {region.name}
+                      </h3>
+                      <span className="text-[11px] font-heading text-gold tabular-nums">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <p className="text-white/60 text-sm leading-relaxed">
+                      {region.focus}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -344,63 +471,80 @@ export default function Home() {
       {/* ─── WHY CHOOSE US ──────────────────────────────────────── */}
       <section id="why-us-home" className="section-pad bg-offwhite" aria-label="Why choose SCARFACE">
         <div className="container-max">
-          <SectionHeading
-            eyebrow="Why SCARFACE"
-            heading="Why Choose Us"
-            subheading="Built on trust, reliability, and quality — here is what makes SCARFACE a preferred trading partner."
-          />
-          <div
-            ref={whyRef}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 opacity-0 translate-y-8 transition-all duration-700"
-          >
-            {whyData.map(({ Icon, title, desc }) => (
-              <div
-                key={title}
-                className="card p-7 border border-gold/10 hover:border-gold/35 transition-all duration-300 group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-navy/8 border border-navy/15 flex items-center justify-center mb-5 group-hover:bg-gold/10 group-hover:border-gold/30 transition-all duration-300">
-                  <Icon size={22} className="text-navy group-hover:text-gold transition-colors duration-300" />
-                </div>
-                <h3 className="font-heading font-bold text-navy text-lg mb-2">{title}</h3>
-                <p className="text-charcoal/65 text-sm leading-relaxed">{desc}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+              <span className="eyebrow-label mb-3">
+                <span className="w-6 h-px bg-gold" aria-hidden="true" />
+                Why SCARFACE
+              </span>
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-navy leading-[1.12] tracking-[-0.025em] mb-4">
+                Built on Trust &amp; Consistency
+              </h2>
+              <p className="text-charcoal/65 text-base leading-relaxed mb-6">
+                International buyers rely on predictable specifications, transparent communication, and on-schedule documentation.
+              </p>
+              <Link to="/contact" className="btn-secondary">
+                <span>Discuss Your Requirements</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+
+            <div
+              ref={whyRef}
+              className="lg:col-span-8 opacity-0 translate-y-6 transition-all duration-700"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10">
+                {whyData.map(({ num, Icon, title, desc }) => (
+                  <div key={title} className="border-t border-navy/15 pt-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <Icon size={20} className="text-gold-dark" />
+                      <span className="text-xs font-heading font-semibold text-charcoal/40 tabular-nums">
+                        {num}
+                      </span>
+                    </div>
+                    <h3 className="font-heading font-bold text-navy text-lg mb-2">
+                      {title}
+                    </h3>
+                    <p className="text-charcoal/65 text-sm leading-relaxed">
+                      {desc}
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* ─── HOW WE WORK ────────────────────────────────────────── */}
-      <section id="how-we-work" className="section-pad bg-white" aria-label="How SCARFACE works">
+      <section id="how-we-work" className="section-pad bg-white border-t border-navy/10" aria-label="How SCARFACE works">
         <div className="container-max">
           <SectionHeading
             eyebrow="Our Process"
             heading="How We Work"
-            subheading="From sourcing to delivery, every step is handled with care and professionalism."
+            subheading="From farm-level sourcing to international port delivery, every stage follows strict quality and documentation discipline."
+            align="left"
           />
           <div
             ref={stepsRef}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative opacity-0 translate-y-8 transition-all duration-700"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 opacity-0 translate-y-6 transition-all duration-700"
           >
-            {stepsData.map(({ num, title, desc }, i) => (
-              <div key={num} className="relative group">
-                {/* Connector line */}
-                {i < stepsData.length - 1 && (
-                  <div className="hidden lg:block absolute top-8 left-full w-full h-px bg-gradient-to-r from-gold/50 to-gold/10 z-0 -translate-x-4" />
-                )}
-                <div className="relative z-10 card p-7 border border-navy/8 hover:border-gold/30 transition-all duration-300">
-                  <span className="block font-heading font-extrabold text-5xl text-navy/8 leading-none mb-3 group-hover:text-gold/20 transition-colors duration-300">
-                    {num}
-                  </span>
-                  <h3 className="font-heading font-bold text-navy text-xl mb-3">{title}</h3>
-                  <p className="text-charcoal/60 text-sm leading-relaxed">{desc}</p>
-                  <div className="mt-4 w-8 h-0.5 bg-gold" />
-                </div>
+            {stepsData.map(({ num, title, desc }) => (
+              <div key={num} className="border-t-2 border-gold pt-6">
+                <span className="block font-heading font-extrabold text-3xl text-navy/25 tabular-nums mb-4">
+                  {num}
+                </span>
+                <h3 className="font-heading font-bold text-navy text-xl mb-3">
+                  {title}
+                </h3>
+                <p className="text-charcoal/65 text-sm leading-relaxed">
+                  {desc}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
-
 
       {/* ─── CTA BANNER ─────────────────────────────────────────── */}
       <CTASection

@@ -1,54 +1,64 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Tag } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 /**
- * ProductCard component
+ * ProductCard component — clean editorial commodity card
  * 
  * @param {object} product - Product data object from products.js
  */
 export default function ProductCard({ product }) {
-  const { name, slug, category, categoryLabel, shortDescription, image } = product
+  const { name, slug, categoryLabel, shortDescription, image, moq } = product
 
   return (
-    <article className="card group overflow-hidden flex flex-col">
+    <article className="group bg-white rounded-lg border border-navy/10 overflow-hidden flex flex-col transition-all duration-300 hover:border-navy/30">
       {/* Image */}
-      <div className="relative h-52 overflow-hidden flex-shrink-0 bg-navy/5">
+      <Link
+        to={`/products/${slug}`}
+        className="relative aspect-[4/3] overflow-hidden flex-shrink-0 bg-offwhite block"
+        aria-label={`View ${name}`}
+      >
         <img
           src={image}
           alt={name}
           width="400"
-          height="208"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          height="300"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           loading="lazy"
           decoding="async"
         />
-        {/* Category badge */}
-        <span className="absolute top-3 left-3 flex items-center gap-1 bg-navy/90 backdrop-blur-sm text-gold text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full">
-          <Tag size={9} />
-          {categoryLabel}
-        </span>
-      </div>
+      </Link>
 
       {/* Content */}
-      <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-heading font-bold text-navy text-lg mb-2 leading-snug group-hover:text-gold transition-colors duration-300">
-          {name}
+      <div className="p-6 flex flex-col flex-1">
+        <div className="flex items-center justify-between gap-2 mb-2.5">
+          <span className="text-[10px] font-heading font-semibold tracking-[0.18em] uppercase text-gold-dark">
+            {categoryLabel}
+          </span>
+          {moq && (
+            <span className="text-[11px] font-medium text-charcoal/50 tabular-nums">
+              {moq.split('(')[0].trim()}
+            </span>
+          )}
+        </div>
+
+        <h3 className="font-heading font-bold text-navy text-xl mb-2.5 leading-snug group-hover:text-gold-dark transition-colors duration-200">
+          <Link to={`/products/${slug}`}>{name}</Link>
         </h3>
-        <p className="text-charcoal/65 text-sm leading-relaxed flex-1 mb-4">
+
+        <p className="text-charcoal/65 text-sm leading-relaxed flex-1 mb-5 line-clamp-3">
           {shortDescription}
         </p>
 
-        {/* Gold divider */}
-        <div className="h-px bg-gradient-to-r from-gold/40 to-transparent mb-4" />
-
-        <Link
-          to={`/products/${slug}`}
-          className="inline-flex items-center gap-2 text-navy font-semibold font-heading text-sm hover:text-gold transition-colors duration-300 group/link"
-          aria-label={`View details for ${name}`}
-        >
-          View Details
-          <ArrowRight size={14} className="group-hover/link:translate-x-1 transition-transform duration-300" />
-        </Link>
+        <div className="pt-4 border-t border-navy/8 flex items-center justify-between">
+          <Link
+            to={`/products/${slug}`}
+            className="inline-flex items-center gap-1.5 text-navy font-semibold font-heading text-xs uppercase tracking-[0.1em] group-hover:text-gold-dark transition-colors duration-200"
+            aria-label={`View details for ${name}`}
+          >
+            <span>Specifications</span>
+            <ArrowUpRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </div>
       </div>
     </article>
   )

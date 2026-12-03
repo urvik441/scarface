@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, MapPin, Package, Globe, Tag } from 'lucide-react'
+import { ArrowLeft, ArrowRight, MapPin, Package, Globe } from 'lucide-react'
 import { getProductBySlug, getRelatedProducts } from '../data/products'
 import ProductCard from '../components/ProductCard'
 import CTASection from '../components/CTASection'
@@ -21,9 +21,9 @@ export default function ProductDetail() {
   return (
     <>
       {/* ─── BREADCRUMB + BACK ─────────────────────────────── */}
-      <div className="bg-navy-dark pt-24 pb-6">
-        <div className="container-max">
-          <nav className="flex items-center gap-2 text-white/50 text-xs font-heading mb-4" aria-label="Breadcrumb">
+      <div className="bg-navy-900 pt-28 pb-6 border-b border-white/10">
+        <div className="container-max flex flex-wrap items-center justify-between gap-4">
+          <nav className="flex items-center gap-2 text-white/50 text-xs font-heading uppercase tracking-wider" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-gold transition-colors">Home</Link>
             <span>/</span>
             <Link to="/products" className="hover:text-gold transition-colors">Products</Link>
@@ -32,65 +32,70 @@ export default function ProductDetail() {
           </nav>
           <Link
             to="/products"
-            className="inline-flex items-center gap-2 text-white/60 hover:text-gold text-sm font-heading transition-colors duration-200 group"
+            className="inline-flex items-center gap-2 text-white/70 hover:text-gold text-xs font-heading uppercase tracking-wider transition-colors duration-200 group"
           >
-            <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" />
-            Back to Products
+            <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
+            <span>Back to Catalog</span>
           </Link>
         </div>
       </div>
 
       {/* ─── PRODUCT HERO ──────────────────────────────────── */}
-      <section id="product-detail-hero" className="bg-navy-dark pb-0" aria-label={`${product.name} details`}>
-        <div className="container-max pb-0">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 pb-0">
+      <section id="product-detail-hero" className="bg-navy-900 py-14 md:py-20" aria-label={`${product.name} details`}>
+        <div className="container-max">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Image */}
-            <div className="relative overflow-hidden rounded-t-2xl lg:rounded-2xl h-72 sm:h-96 bg-navy/5">
-              <img
-                src={product.image}
-                alt={product.name}
-                width="800"
-                height="450"
-                className="w-full h-full object-cover"
-                fetchPriority="high"
-                decoding="async"
-              />
-              {/* Category */}
-              <span className="absolute top-4 left-4 flex items-center gap-1 bg-navy/90 backdrop-blur-sm border border-gold/30 text-gold text-[10px] font-semibold tracking-wider uppercase px-3 py-1.5 rounded-full">
-                <Tag size={9} />
-                {product.categoryLabel}
-              </span>
+            <div className="lg:col-span-6">
+              <div className="relative overflow-hidden rounded-lg border border-white/15 bg-navy-dark aspect-[4/3]">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  width="800"
+                  height="600"
+                  className="w-full h-full object-cover"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </div>
             </div>
 
             {/* Info */}
-            <div className="py-4 lg:py-8">
-              <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-white mb-4 leading-tight">
+            <div className="lg:col-span-6">
+              <span className="eyebrow-label-light mb-3">
+                <span className="w-6 h-px bg-gold" aria-hidden="true" />
+                {product.categoryLabel}
+              </span>
+
+              <h1 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-5 leading-[1.1] tracking-[-0.025em]">
                 {product.name}
               </h1>
-              <div className="flex flex-wrap gap-4 mb-6">
-                <div className="flex items-center gap-1.5 text-white/60 text-sm">
-                  <MapPin size={13} className="text-gold" />
-                  {product.origin}
+
+              <div className="flex flex-wrap gap-6 py-4 mb-6 border-y border-white/10 text-sm">
+                <div className="flex items-center gap-2 text-white/75">
+                  <MapPin size={15} className="text-gold" />
+                  <span>Origin: <strong className="text-white">{product.origin}</strong></span>
                 </div>
-                <div className="flex items-center gap-1.5 text-white/60 text-sm">
-                  <Package size={13} className="text-gold" />
-                  MOQ: {product.moq}
+                <div className="flex items-center gap-2 text-white/75">
+                  <Package size={15} className="text-gold" />
+                  <span>MOQ: <strong className="text-white tabular-nums">{product.moq}</strong></span>
                 </div>
               </div>
-              <div className="w-10 h-0.5 bg-gold mb-5" />
-              <p className="text-white/70 text-base leading-relaxed mb-6">
+
+              <p className="text-white/70 text-base leading-relaxed mb-7">
                 {product.shortDescription}
               </p>
 
               {/* Markets */}
-              <div className="mb-7">
+              <div className="mb-8">
                 <div className="flex items-center gap-2 mb-3">
                   <Globe size={14} className="text-gold" />
-                  <span className="text-gold text-[10px] tracking-widest uppercase font-heading font-semibold">Available Markets</span>
+                  <span className="text-gold text-[10px] tracking-[0.2em] uppercase font-heading font-semibold">
+                    Export Markets
+                  </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {product.markets.map(m => (
-                    <span key={m} className="px-3 py-1 rounded-full border border-white/20 text-white/70 text-xs font-heading">
+                    <span key={m} className="px-3 py-1 rounded-md border border-white/15 bg-white/5 text-white/80 text-xs font-heading">
                       {m}
                     </span>
                   ))}
@@ -99,7 +104,7 @@ export default function ProductDetail() {
 
               {/* CTA */}
               <Link to={`/contact?product=${encodeURIComponent(product.name)}`} className="btn-primary" id="product-enquiry-cta">
-                Request a Quote
+                <span>Request a Quote</span>
                 <ArrowRight size={16} />
               </Link>
             </div>
@@ -107,28 +112,54 @@ export default function ProductDetail() {
         </div>
       </section>
 
-      {/* ─── DETAILS ─────────────────────────────────────────── */}
+      {/* ─── DETAILS & SPECIFICATIONS ───────────────────────── */}
       <section id="product-detail-info" className="section-pad bg-offwhite" aria-label="Product specifications">
         <div className="container-max">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-            {/* Description */}
-            <div className="lg:col-span-2">
-              <h2 className="font-heading font-bold text-navy text-2xl mb-4">Product Description</h2>
-              <div className="w-10 h-0.5 bg-gold mb-6" />
-              {product.description.split('\n\n').map((para, i) => (
-                <p key={i} className="text-charcoal/70 text-base leading-relaxed mb-4">{para}</p>
-              ))}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            {/* Description + Container Capacity */}
+            <div className="lg:col-span-7 space-y-10">
+              <div>
+                <span className="eyebrow-label mb-3">
+                  <span className="w-6 h-px bg-gold" aria-hidden="true" />
+                  Overview
+                </span>
+                <h2 className="font-heading font-bold text-navy text-2xl sm:text-3xl mb-5 tracking-tight">
+                  Product Description
+                </h2>
+                <div className="space-y-4">
+                  {product.description.split('\n\n').map((para, i) => (
+                    <p key={i} className="text-charcoal/75 text-base leading-relaxed">{para}</p>
+                  ))}
+                </div>
+              </div>
+
+              {/* Container Capacity Table */}
+              {product.containerCapacity && product.containerCapacity.length > 0 && (
+                <div className="bg-white rounded-lg border border-navy/10 p-6 sm:p-8">
+                  <h3 className="font-heading font-bold text-navy text-lg mb-5">Container Loadability</h3>
+                  <div className="divide-y divide-navy/10">
+                    {product.containerCapacity.map(cap => (
+                      <div key={cap.type} className="flex justify-between items-center gap-4 py-3.5 first:pt-0 last:pb-0">
+                        <span className="text-charcoal/60 text-xs font-semibold tracking-wider uppercase font-heading">
+                          {cap.type}
+                        </span>
+                        <span className="text-navy text-sm font-semibold tabular-nums">{cap.quantity}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* Sidebar */}
-            <div className="space-y-6">
+            {/* Sidebar: Technical Specifications + Packaging */}
+            <div className="lg:col-span-5 space-y-6">
               {/* Specifications */}
-              <div className="bg-white rounded-2xl p-6 shadow-card border border-navy/8">
-                <h3 className="font-heading font-bold text-navy text-lg mb-4">Specifications</h3>
-                <div className="space-y-3">
+              <div className="bg-white rounded-lg p-6 sm:p-8 border border-navy/10">
+                <h3 className="font-heading font-bold text-navy text-lg mb-5">Technical Specifications</h3>
+                <div className="divide-y divide-navy/10">
                   {product.specifications.map(spec => (
-                    <div key={spec.label} className="flex justify-between items-start gap-3 py-2.5 border-b border-navy/6 last:border-0">
-                      <span className="text-charcoal/55 text-xs font-semibold tracking-wide uppercase font-heading flex-shrink-0">
+                    <div key={spec.label} className="flex justify-between items-start gap-4 py-3 first:pt-0 last:pb-0">
+                      <span className="text-charcoal/55 text-xs font-semibold tracking-wider uppercase font-heading flex-shrink-0">
                         {spec.label}
                       </span>
                       <span className="text-navy text-sm font-medium text-right">{spec.value}</span>
@@ -138,44 +169,30 @@ export default function ProductDetail() {
               </div>
 
               {/* Packaging */}
-              <div className="bg-white rounded-2xl p-6 shadow-card border border-navy/8">
+              <div className="bg-white rounded-lg p-6 sm:p-8 border border-navy/10">
                 <h3 className="font-heading font-bold text-navy text-lg mb-4">Packaging Options</h3>
-                <ul className="space-y-2">
+                <ul className="space-y-2.5">
                   {product.packaging.map(pkg => (
-                    <li key={pkg} className="flex items-start gap-2 text-charcoal/70 text-sm">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 flex-shrink-0" />
-                      {pkg}
+                    <li key={pkg} className="flex items-start gap-3 text-charcoal/75 text-sm">
+                      <span className="w-1.5 h-1.5 rounded-full bg-gold-dark mt-2 flex-shrink-0" />
+                      <span>{pkg}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Container Capacity */}
-              {product.containerCapacity && product.containerCapacity.length > 0 && (
-                <div className="bg-white rounded-2xl p-6 shadow-card border border-navy/8">
-                  <h3 className="font-heading font-bold text-navy text-lg mb-4">Container Capacity</h3>
-                  <div className="space-y-3">
-                    {product.containerCapacity.map(cap => (
-                      <div key={cap.type} className="flex justify-between items-start gap-3 py-2.5 border-b border-navy/6 last:border-0">
-                        <span className="text-charcoal/55 text-xs font-semibold tracking-wide uppercase font-heading flex-shrink-0">
-                          {cap.type}
-                        </span>
-                        <span className="text-navy text-sm font-medium text-right">{cap.quantity}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
               {/* Quick CTA */}
-              <div className="bg-navy rounded-2xl p-6 border border-gold/20">
-                <h3 className="font-heading font-bold text-white text-base mb-2">Interested in this product?</h3>
-                <p className="text-white/60 text-sm mb-4">Send us an enquiry for pricing, samples, and availability.</p>
+              <div className="bg-navy-900 rounded-lg p-6 sm:p-8 border border-white/10">
+                <h3 className="font-heading font-bold text-white text-lg mb-2">Interested in {product.name}?</h3>
+                <p className="text-white/65 text-sm mb-5 leading-relaxed">
+                  Send us an enquiry for current FOB/CIF pricing, sample requests, and container availability.
+                </p>
                 <Link
                   to={`/contact?product=${encodeURIComponent(product.name)}`}
-                  className="btn-primary w-full justify-center text-sm py-3"
+                  className="btn-primary w-full justify-center"
                 >
-                  Request a Quote
+                  <span>Request a Quote</span>
+                  <ArrowRight size={15} />
                 </Link>
               </div>
             </div>
@@ -185,15 +202,19 @@ export default function ProductDetail() {
 
       {/* ─── RELATED PRODUCTS ────────────────────────────────── */}
       {related.length > 0 && (
-        <section id="related-products" className="section-pad bg-white" aria-label="Related products">
+        <section id="related-products" className="section-pad bg-white border-t border-navy/10" aria-label="Related products">
           <div className="container-max">
-            <div className="flex items-center justify-between mb-10">
+            <div className="flex items-end justify-between mb-10">
               <div>
-                <span className="text-gold text-xs font-semibold tracking-[0.22em] uppercase font-heading block mb-2">Related</span>
+                <span className="eyebrow-label mb-2">
+                  <span className="w-6 h-px bg-gold" aria-hidden="true" />
+                  Related Commodities
+                </span>
                 <h2 className="font-heading font-bold text-navy text-2xl sm:text-3xl">Similar Products</h2>
               </div>
-              <Link to="/products" className="btn-secondary text-sm hidden sm:flex">
-                View All <ArrowRight size={14} />
+              <Link to="/products" className="btn-secondary hidden sm:inline-flex">
+                <span>View All</span>
+                <ArrowRight size={14} />
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

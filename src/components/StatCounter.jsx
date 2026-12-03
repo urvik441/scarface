@@ -13,7 +13,6 @@ export default function StatCounter({ value, suffix = '', label, prefix = '' }) 
   const [hasAnimated, setHasAnimated] = useState(false)
   const ref = useRef(null)
 
-  // Handle purely numeric values vs text/composite values like '24/7'
   const isNumeric = typeof value === 'number' || /^\d+$/.test(String(value).trim())
   const numericTarget = isNumeric ? parseInt(value, 10) : 0
 
@@ -23,12 +22,23 @@ export default function StatCounter({ value, suffix = '', label, prefix = '' }) 
       return
     }
 
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReduced) {
+      setCount(numericTarget)
+      setHasAnimated(true)
+      return
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && !hasAnimated) {
           setHasAnimated(true)
-          const duration = 1800
-          const steps = 60
+          const duration = 1400
+          const steps = 45
           const increment = numericTarget / steps
           let current = 0
           const timer = setInterval(() => {
@@ -42,7 +52,7 @@ export default function StatCounter({ value, suffix = '', label, prefix = '' }) 
           }, duration / steps)
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.4 }
     )
 
     if (ref.current) observer.observe(ref.current)
@@ -50,17 +60,17 @@ export default function StatCounter({ value, suffix = '', label, prefix = '' }) 
   }, [numericTarget, hasAnimated, isNumeric])
 
   return (
-    <div ref={ref} className="text-center group">
-      <div className="flex items-end justify-center gap-1 mb-2">
-        {prefix && <span className="text-2xl font-heading font-bold text-gold mb-1">{prefix}</span>}
-        <span className="text-5xl sm:text-6xl font-heading font-extrabold text-white leading-none tabular-nums">
+    <div ref={ref} className="border-t border-white/15 pt-5">
+      <div className="flex items-baseline gap-1 mb-1.5">
+        {prefix && <span className="text-xl font-heading font-semibold text-gold">{prefix}</span>}
+        <span className="text-4xl sm:text-5xl font-heading font-extrabold text-white leading-none tabular-nums tracking-tight">
           {isNumeric ? count : value}
         </span>
         {suffix && (
-          <span className="text-3xl font-heading font-bold text-gold mb-1">{suffix}</span>
+          <span className="text-2xl font-heading font-bold text-gold">{suffix}</span>
         )}
       </div>
-      <p className="text-white/60 text-sm font-medium tracking-wide">{label}</p>
+      <p className="text-white/60 text-xs font-heading uppercase tracking-[0.14em]">{label}</p>
     </div>
   )
 }
